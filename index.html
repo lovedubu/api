@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>현재 상영작</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__left">
+        <h1 class="logo">MOVIE<span>FLIX</span></h1>
+        <nav class="nav">
+          <a href="#" class="nav__link nav__link--active">홈</a>
+          <a href="#movies-row" class="nav__link">현재 상영작</a>
+          <a href="#top10-row" class="nav__link">TOP 10</a>
+          <a href="#classics-row" class="nav__link">명작</a>
+        </nav>
+      </div>
+
+      <div class="header__actions">
+        <div class="search" id="search">
+          <button class="search__toggle" id="search-toggle" type="button" aria-label="찾기">
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+          </button>
+          <input
+            type="text"
+            class="search__input"
+            id="search-input"
+            placeholder="영화 제목 검색"
+            autocomplete="off"
+          >
+        </div>
+        <button class="login-btn" id="login-btn" type="button">로그인</button>
+        <div class="user-menu" id="user-menu" hidden>
+          <span class="user-menu__name" id="user-name"></span>
+          <button class="user-menu__logout" id="logout-btn" type="button">로그아웃</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__badge">지금 극장에서</p>
+        <h2 class="hero__title" id="hero-title">로딩 중...</h2>
+        <p class="hero__overview" id="hero-overview"></p>
+        <div class="hero__actions">
+          <button class="hero__play-btn" id="hero-play-btn" type="button">▶ 재생</button>
+          <button class="hero__info-btn" id="hero-info-btn" type="button">ⓘ 상세 정보</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="movies-section">
+      <h2 class="section-title">현재 상영 중인 영화</h2>
+      <div class="movies-row" id="movies-row">
+        <div class="loading" id="loading">
+          <div class="loading__spinner"></div>
+          <p>영화를 불러오는 중...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="movies-section top10-section">
+      <h2 class="section-title">
+        <span class="top10-badge">TOP 10</span>
+        오늘의 인기 영화
+      </h2>
+      <div class="top10-row" id="top10-row">
+        <div class="loading" id="top10-loading">
+          <div class="loading__spinner"></div>
+          <p>TOP 10을 불러오는 중...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="movies-section classics-section">
+      <h2 class="section-title">누구나 사랑하는 명작</h2>
+      <div class="movies-row" id="classics-row">
+        <div class="loading" id="classics-loading">
+          <div class="loading__spinner"></div>
+          <p>명작 영화를 불러오는 중...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__social">
+        <a href="#" class="footer__social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.2 22 17.06 22 12.07z"/></svg>
+        </a>
+        <a href="#" class="footer__social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.25-2.65a1.05 1.05 0 1 1-2.1 0 1.05 1.05 0 0 1 2.1 0z"/></svg>
+        </a>
+        <a href="#" class="footer__social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.93-1.94C18.04 5 12 5 12 5s-6.04 0-7.65.25a2.75 2.75 0 0 0-1.93 1.94A28.6 28.6 0 0 0 2 12a28.6 28.6 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.93 1.94C5.96 19 12 19 12 19s6.04 0 7.65-.25a2.75 2.75 0 0 0 1.93-1.94A28.6 28.6 0 0 0 22 12a28.6 28.6 0 0 0-.42-4.81zM10 15.02V8.98L15.5 12 10 15.02z"/></svg>
+        </a>
+      </div>
+
+      <div class="footer__links">
+        <div class="footer__column">
+          <a href="#">고객 센터</a>
+          <a href="#">미디어 센터</a>
+          <a href="#">이용 약관</a>
+          <a href="#">회사 정보</a>
+        </div>
+        <div class="footer__column">
+          <a href="#">투자 정보(IR)</a>
+          <a href="#">입사 정보</a>
+          <a href="#">개인정보 처리방침</a>
+          <a href="#">법적 고지</a>
+        </div>
+        <div class="footer__column">
+          <a href="#">쿠키 설정</a>
+          <a href="#">회사 소개</a>
+          <a href="#">문의하기</a>
+          <a href="#">속도 테스트</a>
+        </div>
+        <div class="footer__column">
+          <a href="#">법적 고지</a>
+          <a href="#">오직 MOVIEFLIX에서</a>
+          <a href="#">선택 가능한 광고</a>
+          <a href="#">광고 선택</a>
+        </div>
+      </div>
+
+      <button class="footer__service-code" type="button">서비스 코드</button>
+
+      <p class="footer__copy">© 2026 MOVIEFLIX. All rights reserved.</p>
+      <p class="footer__credit">영화 데이터 제공: TMDB API</p>
+    </div>
+  </footer>
+
+  <div class="detail" id="detail" aria-hidden="true">
+    <button class="detail__close" id="detail-close" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <div class="detail__scroll" id="detail-scroll">
+      <div class="detail__loading" id="detail-loading">
+        <div class="loading__spinner"></div>
+        <p>영화 정보를 불러오는 중...</p>
+      </div>
+      <div class="detail__content" id="detail-content" style="display: none;">
+        <div class="detail__hero" id="detail-hero">
+          <div class="detail__hero-overlay"></div>
+          <div class="detail__hero-inner">
+            <img class="detail__poster" id="detail-poster" alt="">
+            <div class="detail__hero-text">
+              <h2 class="detail__title" id="detail-title"></h2>
+              <div class="detail__meta" id="detail-meta"></div>
+              <p class="detail__tagline" id="detail-tagline"></p>
+            </div>
+          </div>
+        </div>
+        <div class="detail__body">
+          <div class="detail__actions">
+            <button class="detail__play-btn" type="button">▶ 재생</button>
+            <button class="detail__info-btn" type="button">ⓘ 상세 정보</button>
+          </div>
+          <p class="detail__overview" id="detail-overview"></p>
+          <div class="detail__facts" id="detail-facts"></div>
+          <div class="detail__genres" id="detail-genres"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="login-modal" aria-hidden="true">
+    <div class="modal__backdrop" id="login-backdrop"></div>
+    <div class="modal__box modal__box--login">
+      <button class="modal__close" id="login-close" type="button" aria-label="닫기">×</button>
+      <h2 class="modal__title" id="login-modal-title">로그인</h2>
+      <form class="login-form" id="login-form">
+        <label class="login-form__label" for="login-email">이메일</label>
+        <input class="login-form__input" type="email" id="login-email" placeholder="이메일을 입력하세요" required>
+
+        <label class="login-form__label" for="login-password">비밀번호</label>
+        <input class="login-form__input" type="password" id="login-password" placeholder="비밀번호를 입력하세요" required minlength="4">
+
+        <p class="login-form__error" id="login-error" hidden></p>
+
+        <button class="login-form__submit" type="submit">로그인</button>
+      </form>
+      <p class="login-form__switch">
+        <span id="login-switch-text">MOVIEFLIX가 처음이신가요?</span>
+        <button type="button" class="login-form__link" id="login-switch-btn">지금 가입하세요.</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal" id="trailer-modal" aria-hidden="true">
+    <div class="modal__backdrop" id="trailer-backdrop"></div>
+    <div class="modal__box modal__box--trailer">
+      <button class="modal__close" id="trailer-close" type="button" aria-label="닫기">×</button>
+      <div class="trailer-wrap" id="trailer-wrap"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
